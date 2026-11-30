@@ -20,8 +20,8 @@
     "workbench.colorCustomizations": {
         "diffEditor.insertedTextBorder": "#00000000",
         "diffEditor.removedTextBorder": "#00000000",
-        "diffEditor.insertedLineBackground": "#00FF0000",
-        "diffEditor.removedLineBackground": "#FF000000",
+        "diffEditor.insertedLineBackground": "#00FF0022",
+        "diffEditor.removedLineBackground": "#FF000033",
         "diffEditor.insertedTextBackground": "#00FF0044",
         "diffEditor.removedTextBackground": "#FF000055",
         "diffEditorGutter.insertedLineBackground": "#00FF0044",
