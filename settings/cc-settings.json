@@ -12,11 +12,13 @@ location: "/Users/kishanrajput/.claude/settings.json"
   "inputNeededNotifEnabled": true,
   "autoCompactEnabled": true,
   "permissions": {
-    "deny": ["Bash(git commit *)", "Bash(git push *)"]
+    "deny": [
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
   },
   "env": {
     "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70"
   }
 }
-
