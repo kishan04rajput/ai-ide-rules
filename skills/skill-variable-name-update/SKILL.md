@@ -1,5 +1,5 @@
 ---
-name: variable-name-update
+name: "skill-variable-name-update"
 description: Guidelines and systematic process for updating variable, function, and class names to improve code readability and maintainability.
 ---
 

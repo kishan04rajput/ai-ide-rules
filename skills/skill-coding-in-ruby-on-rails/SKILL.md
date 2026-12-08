@@ -1,5 +1,5 @@
 ---
-name: coding-in-ruby-on-rails
+name: "skill-coding-in-ruby-on-rails"
 description: Follow these rules while coding in ruby on rails.
 ---
 

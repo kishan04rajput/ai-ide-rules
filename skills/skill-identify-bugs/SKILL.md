@@ -1,5 +1,5 @@
 ---
-name: identify-bugs
+name: "skill-identify-bugs"
 description: Systematic process for identifying and analyzing bugs (Identification Only).
 ---
 

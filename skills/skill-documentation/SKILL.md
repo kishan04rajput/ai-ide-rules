@@ -1,5 +1,5 @@
 ---
-name: documentation
+name: "skill-documentation"
 description: Guidelines for writing high-quality, intent-focused documentation and comments.
 ---
 
@@ -20,9 +20,6 @@ Do not document *what* the code is doing (the code itself is the documentation f
 ### 2. Project Documentation (README)
 - **High-Level**: Provide the "Big Picture" of the module or project.
 - **Actionable**: Installation, usage examples, and troubleshooting steps must be clear and tested.
-
-### 3. Separation of Concerns
-- This skill is for **writing content**. For **commit message formatting**, refer to the `commit-message-generator` skill.
 
 ## Checklist
 - [ ] Does this explain the **why**?

@@ -1,19 +1,28 @@
 ---
-name: create-plan
-description:
-  Create a detailed step-by-step implementation plan from a requirement.
-  Use when the user asks for a plan, implementation plan, technical design,
-  approach, or roadmap before coding — in Cursor, Antigravity, Claude Code,
-  or any AI-enabled IDE.
+name: "skill-create-plan"
+description: Create a detailed step-by-step implementation plan (files, ordered steps, verification) from a requirement or an approved design. Use when the user asks for a plan, implementation plan, execution steps, or roadmap before coding — in Cursor, Antigravity, Claude Code, or any AI-enabled IDE. Not for high-level architecture or system design — use the system-design skill for that first.
 ---
 
 # Create Plan
 
 Use this skill when the user wants a **detailed implementation plan** before any code is written.
 
-- **Persona**: Act like an experienced system designer.
+- **Persona**: Act like a senior engineer turning a requirement or an approved design into concrete, ordered implementation steps.
+- **Design input**: If the request needs architectural decisions (new components, data stores, service boundaries, scaling strategy) that are not yet made, stop and recommend running the system-design skill first. If a system-design document exists in the conversation, treat its decisions as fixed inputs — do not re-design.
 
 Works in **Cursor, Antigravity, Claude Code**, and other AI coding tools. **Do not write or edit code** while this skill is active unless the user explicitly asks to move from planning to implementation.
+
+---
+
+## Phase 0 — Enter Plan Mode (do this before anything else)
+
+If the tool/ide has a plan mode, switch to it **before** Phase 1:
+
+- **Claude Code**: if not already in plan mode, call `EnterPlanMode` now. If it is a deferred tool, load it first with `ToolSearch` (`select:EnterPlanMode,ExitPlanMode`).
+- **Other tools/ide** (Cursor, Antigravity, ...): switch to their plan / architect mode if available.
+- If the tool/ide has no plan mode, continue in chat.
+
+Do not start Phase 1 until this is done.
 
 ---
 
@@ -180,7 +189,7 @@ End every plan with:
 
 1. **Recap** — one paragraph on the recommended approach
 2. **Suggested execution order** — which steps to do first if splitting across PRs or sessions
-3. **Explicit pause** — ask whether to proceed with implementation or adjust the plan
+3. **Explicit pause** — in Claude Code, present the plan with `ExitPlanMode` for approval; in other tools/ide, ask whether to proceed with implementation or adjust the plan
 
 Do not start implementing until the user confirms or requests implementation.
 
@@ -188,6 +197,7 @@ Do not start implementing until the user confirms or requests implementation.
 
 ## Anti-patterns
 
+- ❌ Starting the plan without entering plan mode (when the tool/ide has one)
 - ❌ Vague steps ("update the logic", "fix the bug")
 - ❌ Planning without reading relevant existing code
 - ❌ Skipping clarification when requirements conflict
@@ -201,6 +211,7 @@ Do not start implementing until the user confirms or requests implementation.
 
 Before delivering the plan:
 
+- [ ] Plan mode entered (if the tool/ide supports it)
 - [ ] Requirement restated and scope defined
 - [ ] Discrepancies resolved or listed as assumptions / open questions
 - [ ] Steps are ordered, specific, and verifiable

@@ -1,9 +1,6 @@
 ---
-name: pr-review
-description:
-  Review pull requests for typos, logical gaps, broken flows, caching
-  opportunities, and other errors. Use when the user asks to review a PR,
-  pull request, or branch changes before merge.
+name: "skill-pr-review"
+description: Review pull requests for typos, logical gaps, broken flows, caching opportunities, and other errors. Use when the user asks to review a PR, pull request, or branch changes before merge.
 ---
 
 # PR Review

@@ -1,6 +1,6 @@
 ---
 name: skill-pr-description
-description: "Write short, user-facing pull request descriptions as two bullet-list sections: \"What's New?\" and \"Fixes\". Use when drafting, rewriting, or suggesting a PR description/body, or when the user asks for a PR summary in their preferred style."
+description: "Write short, user-facing pull request descriptions as two bullet-list sections: \"What's New?\" and \"Fixes\". Use when drafting, rewriting, or suggesting a PR description/body, or when the user asks for a PR summary in their preferred style.\n"
 ---
 
 # PR Description Style

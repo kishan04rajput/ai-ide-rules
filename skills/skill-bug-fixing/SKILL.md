@@ -1,6 +1,6 @@
 ---
-name: bug-fixing
-description: Systematic process for implementing minimal, intelligent bug fixes in any language (Implementation Only).
+name: "skill-bug-fixing"
+description: "Systematic process for implementing minimal, intelligent bug fixes in any language (Implementation Only)."
 ---
 
 # Bug-Fixing Skill

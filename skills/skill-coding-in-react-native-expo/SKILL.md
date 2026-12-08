@@ -1,5 +1,5 @@
 ---
-name: coding-in-react-native-expo
+name: "skill-coding-in-react-native-expo"
 description: Best practices and rules for coding in React Native Expo projects, specifically using Expo Router.
 ---
 
@@ -12,7 +12,7 @@ Follow these rules and best practices when working on React Native projects with
 *   **Refactoring UI is MANDATORY for ALL UI Work**: Every UI creation, edit, or refactoring **MUST** strictly adhere to the principles of the *Refactoring UI* book. Do not just make things "work"—make them look professional, premium, and visually balanced.
     *   **Visual Hierarchy**: Use font weight (Medium/Bold), color (Grays vs. Primary), and contrast to differentiate importance. Never rely on font size alone.
     *   **Tactical Spacing**: Use generous white space. Prefer consistent `padding` and `gap`. Avoid crowded layouts.
-    *   **Functional Color**: Use curated palettes. Use soft grays for secondary text (e.g., `#6B7280`) instead of pure black. Use depth (shadows/elevation) instead of borders.
+    *   **Functional Color**: Use curated palettes. Use soft grays for secondary text instead of pure black. Follow the project's border/shadow convention.
     *   **Typography**: Use high-quality fonts. Use `letterSpacing` and `lineHeight` to improve readability.
     *   **Consistency**: Stick to a strict scale for spacing, font sizes, and border-radii (e.g., multiples of 4 or 8).
     *   **Micro-interactions**: Use subtle press effects and smooth transitions to make the UI feel "alive" and responsive.
@@ -77,7 +77,9 @@ Follow these rules and best practices when working on React Native projects with
 
 ## Performance
 
-*   **Lists**: ALWAYS use `FlatList` or `SectionList` for long lists. Never `map` inside a `ScrollView`.
+*   **Lists**: ALWAYS use `FlashList` from `@shopify/flash-list` for lists. Never `map` inside a `ScrollView`.
+    *   **Install**: `npx expo install @shopify/flash-list` if the project doesn't have it yet (v2 requires the New Architecture).
+    *   **Project override**: If the project's rules (`AGENTS.md` / `CLAUDE.md` / `docs/ai-rules/ui.md`) name a different list component (e.g. `FlatList`), follow the project.
 *   **Memoization**: Use `React.memo`, `useMemo`, and `useCallback` to prevent unnecessary re-renders.
 
 ## Expo APIs
@@ -126,7 +128,7 @@ Before marking a screen done, verify every applicable item below:
 *   **Pull to refresh** — `refreshControl` on screens/modals that fetch data.
 *   **Keyboard avoiding** — `KeyboardAvoidingView` on forms with text inputs.
 *   **Empty & error states** — handle `null`, empty, and failed API responses.
-*   **Lists** — `FlatList` / `SectionList` for long or growing lists.
+*   **Lists** — `FlashList` (or the project's named list component) for long or growing lists.
 *   **Project overrides** — follow repo-specific rules (e.g. `.cursor/rules/`) when they exist.
 
 ## Common Pitfalls to Avoid
