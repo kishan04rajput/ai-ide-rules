@@ -2,23 +2,28 @@ location: "/Users/kishanrajput/.claude/settings.json"
 
 {
   "cleanupPeriodDays": 7,
-  "model": "opus",
-  "effortLevel": "medium",
-  "outputStyle": "Concise",
-  "autoUpdatesChannel": "stable",
-  "switchModelsOnFlag": false,
-  "showTurnDuration": true,
-  "showMessageTimestamps": true,
-  "inputNeededNotifEnabled": true,
-  "autoCompactEnabled": true,
+  "env": {
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "90"
+  },
   "permissions": {
     "deny": [
       "Bash(git commit *)",
       "Bash(git push *)"
     ]
   },
-  "env": {
-    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70"
-  }
+  "model": "opus",
+  "outputStyle": "Concise",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "autoUpdatesChannel": "stable",
+  "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
+  "showTurnDuration": true,
+  "showMessageTimestamps": true,
+  "inputNeededNotifEnabled": true
 }
