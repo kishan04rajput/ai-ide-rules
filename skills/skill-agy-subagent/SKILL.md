@@ -32,6 +32,10 @@ description: Use Google Antigravity CLI (`agy -p`, the user's Google AI Pro plan
    - If the 5-hour or weekly limit is near 0%, tell the user and use the fallback.
 3. In the target repo, run `git status --porcelain` and save it as the baseline.
    - If an edit task's target file already has uncommitted changes, ask the user first.
+4. `"$AGY_BIN" conversations clean --older-than 7d --yes`
+  - Deletes only saved AGY conversations not modified for 7+ days (age is by MODIFIED time, not creation). Conversations open in another `agy` instance are treated as active and kept.
+  - Never pass explicit conversation IDs, `--min-size` or `--keep-recent` here, and never delete a `conversation_id` from the current session (needed for fix-ups).
+  - If it fails, note it in the report and continue; cleanup never blocks the task.
 
 ## 2. Invocation (same for every task)
 Headless runs cannot prompt for permission. A command outside the allow-list is **auto-denied, and AGY usually stops with an empty response**. Always pass this read-only allow-list (`rg` may not be installed):
@@ -128,6 +132,7 @@ Do at most **2** fix-up rounds. Then report the remaining issues to the user and
 - The result: for read tasks the answer + key `file:line`s (spot-checked); for edit tasks, the files changed + lint/test output.
 - Potential bugs or risks, or "No potential issues and bugs found."
 - Delete the task/result temp files. Never commit.
+- Mention how many AGY conversations the preflight cleanup removed (or "0").
 
 ## Untested
 - Web research (`search_web`, `read_url_content`) may need extra permissions. If `denied_actions` appears, report it and do the research yourself.
