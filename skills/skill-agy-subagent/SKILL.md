@@ -19,28 +19,44 @@ description: Use Google Antigravity CLI (`agy -p`, the user's Google AI Pro plan
 - Fallback: if `agy` is missing, out of quota or fails twice, use Claude subagents (`Explore` / `general-purpose`) and tell the user.
 
 ## Hard rules (Antigravity terms + safety)
-- Only call the unmodified official `agy` binary. Never read, copy or forward anything in `~/.gemini/` (OAuth creds, account files). No proxies or shims.
+- Only call the unmodified official `agy` binary. Never read, copy or forward anything in `~/.gemini/` (OAuth creds, account files). No proxies or shims. Only exception: `~/.gemini/antigravity-cli/settings.json`, and only its `permissions` key (section 0).
+- Allow rules are **prefix matches** (`command(npm run lint)` also matches `npm run lint -- --fix`). Never allow a command whose flags can write or execute: `sed`, `awk`, `xargs`, `tee`, `git`, `node`, `rm`.
 - Give AGY complete, self-contained tasks, so it runs its own agent loop. It is not a raw completion API.
 - **One `agy` call at a time**: no parallel bursts.
 - Nobody commits or pushes: AGY never runs git, and Claude never commits.
 
+## 0. One-time setup on a new machine
+Run these checks the first time the skill is used on a machine. For each missing item, tell the user the exact command and ask before running anything that installs or writes config. Claude never types credentials.
+
+1. **CLI on PATH**: `command -v agy || ls ~/.gemini/bin/agy`
+   - Missing entirely → user installs the Antigravity CLI.
+   - Only `~/.gemini/bin/agy` exists → run `~/.gemini/bin/agy install` (adds `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`). If `~/.local/bin/agy` still doesn't exist afterwards: `ln -s ~/.gemini/bin/agy ~/.local/bin/agy`. Open a new shell; `agy --version` must work.
+2. **Login**: `agy login --status` (exit 0 = signed in). Otherwise the user runs `agy login` themselves (`--no-browser` to paste a code).
+3. **Read tools**: `command -v rg fd tree jq`. Install missing ones with `brew install ripgrep fd tree jq` (AGY prefers `rg`; without it plain prompts fail with an empty response).
+4. **Allow-list for manual runs**: `~/.gemini/antigravity-cli/settings.json`. If it exists, merge into `permissions.allow`; never remove existing keys. Content:
+
+        {"permissions":{"allow":["command(grep)","command(rg)","command(fd)","command(find)","command(tree)","command(ls)","command(cat)","command(head)","command(tail)","command(wc)","command(sort)","command(uniq)","command(cut)","command(tr)","command(file)","command(stat)","command(diff)","command(du)","command(pwd)","command(which)","command(basename)","command(dirname)","command(realpath)","command(jq)","command(npm run lint)"]}}
+
+   - Validate with `jq . <file>`.
+5. **Smoke test** (from a repo root): `agy -p "Where is <symbol> used in src/? Answer with file:line list." --mode accept-edits --output-format json`. It must return `status` SUCCESS, `denied_actions` null and a non-empty `response`, with `git status --porcelain` unchanged. If `denied_actions` is non-empty, resume with `--conversation <id>` and ask "Quote the exact command you tried" to find the missing rule.
+
 ## 1. Preflight (once per session)
 1. `AGY_BIN="$(command -v agy || echo "$HOME/.gemini/bin/agy")"; "$AGY_BIN" --version`
-   - If it is missing, tell the user to install the Antigravity CLI and log in once interactively. Then use the fallback.
+   - If it is missing, follow section 0 with the user. Until it works, use the fallback.
 2. `"$AGY_BIN" usage`
    - On an auth error, tell the user to run `agy login`.
    - If the 5-hour or weekly limit is near 0%, tell the user and use the fallback.
 3. In the target repo, run `git status --porcelain` and save it as the baseline.
    - If an edit task's target file already has uncommitted changes, ask the user first.
 4. `"$AGY_BIN" conversations clean --older-than 7d --yes`
-  - Deletes only saved AGY conversations not modified for 7+ days (age is by MODIFIED time, not creation). Conversations open in another `agy` instance are treated as active and kept.
-  - Never pass explicit conversation IDs, `--min-size` or `--keep-recent` here, and never delete a `conversation_id` from the current session (needed for fix-ups).
-  - If it fails, note it in the report and continue; cleanup never blocks the task.
+   - Deletes only saved AGY conversations not modified for 7+ days (age is by MODIFIED time, not creation). Conversations open in another `agy` instance are treated as active and kept.
+   - Never pass explicit conversation IDs, `--min-size` or `--keep-recent` here, and never delete a `conversation_id` from the current session (needed for fix-ups).
+   - If it fails, note it in the report and continue; cleanup never blocks the task.
 
 ## 2. Invocation (same for every task)
-Headless runs cannot prompt for permission. A command outside the allow-list is **auto-denied, and AGY usually stops with an empty response**. Always pass this read-only allow-list (`rg` may not be installed):
+Headless runs cannot prompt for permission. A command outside the allow-list is **auto-denied, and AGY usually stops with an empty response**. Always pass this read-only allow-list (no `npm run lint`: lint is run by Claude):
 
-    AGY_SETTINGS='{"permissions":{"allow":["command(grep)","command(find)","command(ls)","command(cat)","command(head)","command(tail)","command(wc)","command(sort)","command(uniq)","command(cut)","command(tr)"]}}'
+    AGY_SETTINGS='{"permissions":{"allow":["command(grep)","command(rg)","command(fd)","command(find)","command(tree)","command(ls)","command(cat)","command(head)","command(tail)","command(wc)","command(sort)","command(uniq)","command(cut)","command(tr)","command(file)","command(stat)","command(diff)","command(du)","command(pwd)","command(which)","command(basename)","command(dirname)","command(realpath)","command(jq)"]}}'
 
     cd <repo root> && "$AGY_BIN" -p "$(cat "$TASK_FILE")" \
       --mode accept-edits --settings "$AGY_SETTINGS" \
@@ -62,7 +78,7 @@ AGY has none of this conversation's context. Every task file starts with the sha
     # Repository
     Working directory: <absolute path>. Read and follow first: <instruction files that apply, e.g. AGENTS.md, docs/ai-rules/ui.md>
     # Tool rules
-    - Shell commands allowed ONLY: grep, find, ls, cat, head, tail, wc, sort, uniq, cut, tr. Anything else (rg, git, npm, node, sed, xargs, redirects to files) is blocked.
+    - Shell commands allowed ONLY: grep, rg, fd, find, tree, ls, cat, head, tail, wc, sort, uniq, cut, tr, file, stat, diff, du, pwd, which, basename, dirname, realpath, jq. Anything else (git, npm, node, sed, awk, xargs, redirects to files) is blocked.
     - If a command is denied, continue with allowed commands and still give your answer.
     - Never run git. Never create temp/scratch files in the repo.
 
