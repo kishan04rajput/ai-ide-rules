@@ -3,8 +3,7 @@ location: "/Users/kishanrajput/.claude/settings.json"
 {
   "cleanupPeriodDays": 7,
   "env": {
-    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "90"
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"
   },
   "permissions": {
     "deny": [
@@ -15,11 +14,7 @@ location: "/Users/kishanrajput/.claude/settings.json"
   "model": "opus",
   "outputStyle": "Concise",
   "effortLevel": "medium",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
-    }
-  },
+  "autoCompactWindow": 300000,
   "autoUpdatesChannel": "stable",
   "autoCompactEnabled": true,
   "switchModelsOnFlag": false,
