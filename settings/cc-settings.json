@@ -5,15 +5,14 @@ location: "/Users/kishanrajput/.claude/settings.json"
   "env": {
     "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"
   },
-  "permissions": {
-    "deny": [
-      "Bash(git commit *)",
-      "Bash(git push *)"
-    ]
-  },
   "model": "opus",
   "outputStyle": "Concise",
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "autoCompactWindow": 300000
+    }
+  },
   "autoCompactWindow": 300000,
   "autoUpdatesChannel": "stable",
   "autoCompactEnabled": true,
